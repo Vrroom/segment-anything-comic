@@ -20,6 +20,7 @@ mv sam_vit_h_4b8939.pth checkpoints/
 echo "Downloading checkpoint from https://drive.google.com/uc?id=1WZc7wen-K2EhwmZaRUebK76nHWtKPlk_"
 echo "If this doesn\'t happen automatically, please download checkpoint through browser and put it in lightning_logs/version_27/checkpoints/"
 echo "It\'s a 2.6 GB checkpoint!" 
+python3 -m pip install gdown==4.7.1
 gdown https://drive.google.com/uc?id=1WZc7wen-K2EhwmZaRUebK76nHWtKPlk_
 mv epoch=40-step=55432.ckpt lightning_logs/version_27/checkpoints/
 
