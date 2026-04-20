@@ -13,7 +13,7 @@ with gr.Blocks() as demo:
     with gr.Row():
         gr.Markdown("# SAM x Comics")
 
-    with gr.Row().style(equal_height=True):
+    with gr.Row(equal_height=True):
         with gr.Column():
             gr.Markdown("""
             ## Instructions
@@ -82,4 +82,4 @@ with gr.Blocks() as demo:
     button.click(model.run_inference, inputs=[original_image, selected_points],
                 outputs=[output_image, output_points])
 
-demo.queue().launch(debug=True, enable_queue=True, server_name='0.0.0.0')
+demo.queue().launch(debug=True, server_name='0.0.0.0')

@@ -283,6 +283,10 @@ class ComicFramePredictorModule(pl.LightningModule):
         # Import some stuff we need ...
         from datamodule import original_size_to_input_size, normalized_point_to_image_point
 
+        if point is None or len(point) == 0:
+            print("Warning: run_inference called with no points. Returning original image.")
+            return np_img, []
+
         img_cpy = deepcopy(np_img)
 
         # Prepare data ...
